@@ -14,7 +14,7 @@ let outputFile = libraryName + '.js'
 
 // Final Config
 module.exports = {
-  entry: './lib/index.js',
+  entry: './src/index.js',
   output: {
     path: 'dist',
     filename: outputFile,
