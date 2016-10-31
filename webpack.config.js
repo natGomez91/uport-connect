@@ -1,3 +1,5 @@
+'use strict';
+
 // Webpack
 const webpack = require('webpack')
 
@@ -12,14 +14,16 @@ let outputFile = libraryName + '.js'
 
 // Final Config
 module.exports = {
-  entry: './lib/index.js',
+  entry: './src/index.js',
   output: {
     path: 'dist',
     filename: outputFile,
     library: libraryName,
     libraryTarget: 'umd',
-    umdNamedDefine: true
+    umdNamedDefine: true,
+    sourceMapFilename: outputFile
   },
+  devtool: 'cheap-module-source-map',
   module: {
     loaders: [
       {
@@ -34,14 +38,24 @@ module.exports = {
     ]
   },
   node: {
-    console: 'empty',
+    console: false,
     fs: 'empty',
     net: 'empty',
     tls: 'empty'
   },
   resolve: {
-    extensions: ['', '.js', '.json']
+    modules: [ './src', 'node_modules' ],
+    extensions: ['.js', '.json']
   },
-  devTool: 'inline-source-map',
-  plugins: [globalsPlugin]
+  plugins: [
+    globalsPlugin,
+    new webpack.SourceMapDevToolPlugin({
+      filename: outputFile + '.map',
+      append: false,
+      module: true,
+      columns: true,
+      lineToLine: true
+    })
+
+  ]
 }
