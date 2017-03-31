@@ -12,7 +12,7 @@ module.exports = function (config) {
     reporters: [ 'mocha' ],
     webpack: {
       devtool: 'cheap-module-source-map',
-      entry: './*.js',
+      entry: 'testIndex.js',
       module: {
         rules: [
           {
@@ -23,12 +23,6 @@ module.exports = function (config) {
           {
             test: /\.json$/,
             loader: 'json-loader'
-          },
-          {
-            enforce: 'post',
-            test: /\.js$/,
-            exclude: /(__tests__|node_modules|bower_components|test)/,
-            loader: 'istanbul-instrumenter-loader'
           }
         ]
      },
