@@ -3,10 +3,10 @@ module.exports = function (config) {
     basePath: '',
     browsers: ['Chrome'],
     frameworks: [ 'mocha', 'chai' ],
-    files: ['./Connect.js', './UportSubprovider.js', '../src/*.js'],
+    files: ['./unit/Connect.js', './unit/UportSubprovider.js', '../src/*.js'],
     preprocessors: {
       '../src/*.js': ['webpack', 'sourcemap'],
-      './*.js': ['webpack']
+      './unit/*.js': ['webpack']
     },
     reporters: [ 'mocha', 'coverage' ],
     webpack: {
@@ -39,7 +39,7 @@ module.exports = function (config) {
     },
     port: 9876,
     logLevel: config.LOG_INFO,
-    browserNoActivityTimeout: 10000,
+    browserNoActivityTimeout: 60000,
     autoWatch: true,
     // override to true for CI
     colors: true,
